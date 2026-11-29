@@ -33,5 +33,19 @@
         "mask_rotate_fill": 0
     },
     "batch_size": 16,
-    "num_workers": 2
+    "num_workers": 2,
+    "tv1_metadata": {
+        "member": "NguyenThiThuyLinh",
+        "role": "TV1_Data_Preparation",
+        "project": "Oxford-IIIT-Pet-Segmentation",
+        "experiment_version": "TV1_v1.0",
+        "created_time": "2026-11-29 19:27:42"
+    },
+    "split_counts": {
+        "total_clean": 7331,
+        "train": 5131,
+        "val": 1100,
+        "test": 1100,
+        "excluded": 59
+    }
 }

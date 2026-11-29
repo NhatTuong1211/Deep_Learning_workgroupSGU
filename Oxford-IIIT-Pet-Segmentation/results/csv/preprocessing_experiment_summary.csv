@@ -1,0 +1,6 @@
+﻿experiment,variant,mean_pixel_changed_pct,max_pixel_changed_pct,mean_mask_preservation_pct,n_samples,direct_mean_reconstruction_iou,padding_mean_reconstruction_iou,direct_mean_aspect_distortion_pct,padding_mean_pet_pixel_pct,n_rotated_samples,mean_pet_area_loss_pct,p95_pet_area_loss_pct,max_pet_area_loss_pct,mask_labels_after_rotation
+resolution,128x128,0.548,1.917,98.356,,,,,,,,,,
+resolution,256x256,0.249,0.957,99.236,,,,,,,,,,
+resolution,384x384,0.079,0.255,99.753,,,,,,,,,,
+resize_vs_padding,256x256,,,,500.0,0.99236,0.99035,37.945,30.331,,,,,
+rotation_safety,±15 degrees,,,,,,,,,994.0,1.973,6.149,20.552,"[0, 1]"

@@ -1,104 +1,74 @@
-"""Tiền xử lý & augmentation cho Oxford-IIIT Pet Segmentation (TV1).
-
-Quy ước khóa cứng cho E0-E4:
-- Border Policy (a): Pet = {1, 3} -> 1, Background = {2} -> 0
-- Resize thẳng về img_size (không padding, méo tỷ lệ nhẹ)
-- Ảnh: nội suy bilinear. Mask: BẮT BUỘC nearest-neighbor
-- Chuẩn hóa mean/std ImageNet giống nhau cho cả 5 mô hình
-- Augmentation CHỈ áp dụng cho train, biến đổi hình học đồng bộ ảnh + mask
-"""
-import glob
-import os
+import json
 import random
-
 import numpy as np
 import torch
 import torchvision.transforms.functional as TF
-from PIL import Image
-from torchvision.transforms import InterpolationMode
 
 
-def find_raw_dirs(raw_dir="data/raw"):
-    """Tìm thư mục images/ và trimaps/ bên dưới raw_dir."""
-    img_dirs = glob.glob(os.path.join(raw_dir, "**", "images"), recursive=True)
-    tri_dirs = glob.glob(os.path.join(raw_dir, "**", "trimaps"), recursive=True)
-    images_dir = img_dirs[0] if img_dirs else os.path.join(raw_dir, "images")
-    trimaps_dir = (
-        tri_dirs[0] if tri_dirs
-        else os.path.join(raw_dir, "annotations", "trimaps")
-    )
-    return images_dir, trimaps_dir
+def load_split_config(config_path="shared/split_config.json"):
+    with open(config_path, "r", encoding="utf-8") as f:
+        return json.load(f)
 
 
-def load_image(path):
-    """Đọc ảnh và luôn chuyển về RGB 3 kênh (trong bộ nhớ, không ghi đè file)."""
-    with Image.open(path) as im:
-        return im.convert("RGB")
+def decode_trimap(mask_arr, policy="merge_3_to_pet_1"):
+    """
+    Chuyển đổi trimap gốc {1: Pet, 2: Background, 3: Border} thành mask nhị phân {0, 1}.
+    """
+    binary_mask = np.zeros_like(mask_arr, dtype=np.uint8)
+    if policy == "merge_3_to_pet_1":
+        binary_mask[(mask_arr == 1) | (mask_arr == 3)] = 1
+    elif policy == "merge_3_to_bg_0":
+        binary_mask[mask_arr == 1] = 1
+    elif policy == "ignore_index_255":
+        binary_mask[mask_arr == 1] = 1
+        binary_mask[mask_arr == 3] = 255
+    else:
+        raise ValueError(f"Unsupported border_policy: {policy}")
+    return binary_mask
 
 
-def load_trimap(path):
-    """Đọc trimap gốc, giá trị {1, 2, 3}."""
-    with Image.open(path) as m:
-        return np.array(m)
+class SynchronizedPetTransform:
+    """
+    Tiền xử lý và tăng cường dữ liệu đồng bộ cho cặp (image, mask).
+    """
+    def __init__(self, img_size=(256, 256), mean=(0.485, 0.456, 0.406),
+                 std=(0.229, 0.224, 0.225), aug_cfg=None, is_train=True):
+        self.img_size = tuple(img_size)
+        self.mean = list(mean)
+        self.std = list(std)
+        self.aug_cfg = aug_cfg or {}
+        self.is_train = is_train
+
+    def __call__(self, img_pil, mask_pil):
+        img_pil = TF.resize(img_pil, self.img_size, interpolation=TF.InterpolationMode.BILINEAR)
+        mask_pil = TF.resize(mask_pil, self.img_size, interpolation=TF.InterpolationMode.NEAREST)
+
+        if self.is_train:
+            if random.random() < self.aug_cfg.get("horizontal_flip_p", 0.5):
+                img_pil = TF.hflip(img_pil)
+                mask_pil = TF.hflip(mask_pil)
+
+            deg = self.aug_cfg.get("rotation_degrees", 15)
+            if deg > 0:
+                angle = random.uniform(-deg, deg)
+                mask_fill = int(self.aug_cfg.get("mask_rotate_fill", 0))
+                img_pil = TF.rotate(img_pil, angle, interpolation=TF.InterpolationMode.BILINEAR, fill=0)
+                mask_pil = TF.rotate(mask_pil, angle, interpolation=TF.InterpolationMode.NEAREST, fill=mask_fill)
+
+            b_val = self.aug_cfg.get("brightness", 0.2)
+            c_val = self.aug_cfg.get("contrast", 0.2)
+            if b_val > 0:
+                img_pil = TF.adjust_brightness(img_pil, random.uniform(max(0.0, 1.0 - b_val), 1.0 + b_val))
+            if c_val > 0:
+                img_pil = TF.adjust_contrast(img_pil, random.uniform(max(0.0, 1.0 - c_val), 1.0 + c_val))
+
+        img_tensor = TF.normalize(TF.to_tensor(img_pil), mean=self.mean, std=self.std)
+        mask_tensor = torch.as_tensor(np.array(mask_pil), dtype=torch.long)
+        return img_tensor, mask_tensor
 
 
-def trimap_to_binary(trimap):
-    """Border Policy (a): nhãn 1 và 3 -> Pet (1); nhãn 2 -> Background (0)."""
-    return np.where((trimap == 1) | (trimap == 3), 1, 0).astype(np.uint8)
-
-
-def resize_pair(image, mask01, img_size):
-    """Resize thẳng, không padding. Ảnh: bilinear. Mask: nearest."""
-    h, w = img_size
-    image = image.resize((w, h), Image.Resampling.BILINEAR)
-    mask = Image.fromarray(mask01).resize((w, h), Image.Resampling.NEAREST)
-    return image, mask
-
-
-def augment_pair(image, mask, aug):
-    """Augmentation đồng bộ ảnh + mask. Chỉ gọi cho tập train."""
-    # Lật ngang
-    if random.random() < aug["horizontal_flip_p"]:
-        image, mask = TF.hflip(image), TF.hflip(mask)
-
-    # Xoay: cùng một góc cho ảnh và mask; vùng trống của mask gán Background (0)
-    angle = random.uniform(-aug["rotation_degrees"], aug["rotation_degrees"])
-    image = TF.rotate(
-        image, angle, interpolation=InterpolationMode.BILINEAR, fill=0
-    )
-    mask = TF.rotate(
-        mask, angle, interpolation=InterpolationMode.NEAREST,
-        fill=aug.get("mask_rotate_fill", 0)
-    )
-
-    # Đổi độ sáng / tương phản: chỉ áp dụng cho ảnh, không đụng tới mask
-    image = TF.adjust_brightness(
-        image, random.uniform(1 - aug["brightness"], 1 + aug["brightness"])
-    )
-    image = TF.adjust_contrast(
-        image, random.uniform(1 - aug["contrast"], 1 + aug["contrast"])
-    )
-    return image, mask
-
-
-def to_tensors(image, mask, mean, std):
-    """Ảnh -> float32 [3,H,W] đã chuẩn hóa; mask -> int64 [H,W] giá trị {0,1}."""
-    img_t = TF.normalize(TF.to_tensor(image), mean=mean, std=std)
-    mask_t = torch.from_numpy(np.array(mask, dtype=np.int64))
-    return img_t, mask_t
-
-
-def preprocess_pair(image, trimap, config, train=False):
-    """Pipeline chuẩn: nhị phân hóa -> resize -> (augment nếu train) -> tensor."""
-    mask01 = trimap_to_binary(trimap)
-    image, mask = resize_pair(image, mask01, config["img_size"])
-    if train:
-        image, mask = augment_pair(image, mask, config["augmentation"])
-    return to_tensors(image, mask, config["mean"], config["std"])
-
-
-def denormalize(img_t, mean, std):
-    """Đảo chuẩn hóa để hiển thị ảnh."""
-    m = torch.tensor(mean).view(3, 1, 1)
-    s = torch.tensor(std).view(3, 1, 1)
-    return (img_t * s + m).clamp(0, 1)
+def denormalize_image(tensor_img, mean=(0.485, 0.456, 0.406), std=(0.229, 0.224, 0.225)):
+    mean_t = torch.tensor(mean, device=tensor_img.device).view(3, 1, 1)
+    std_t = torch.tensor(std, device=tensor_img.device).view(3, 1, 1)
+    img = (tensor_img * std_t + mean_t).clamp(0.0, 1.0)
+    return img.detach().cpu().permute(1, 2, 0).numpy()
