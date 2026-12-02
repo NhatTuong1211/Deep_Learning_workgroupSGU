@@ -34,18 +34,20 @@
     },
     "batch_size": 16,
     "num_workers": 2,
+    "gate1_confirmed": true,
+    "gate1_date": "2026-12-02",
     "tv1_metadata": {
         "member": "NguyenThiThuyLinh",
         "role": "TV1_Data_Preparation",
         "project": "Oxford-IIIT-Pet-Segmentation",
         "experiment_version": "TV1_v1.0",
-        "created_time": "2026-11-29 19:27:42"
+        "created_time": "2026-12-02 12:14:14"
     },
     "split_counts": {
-        "total_clean": 7331,
-        "train": 5131,
-        "val": 1100,
-        "test": 1100,
-        "excluded": 59
+        "total_clean": 7349,
+        "train": 5144,
+        "val": 1102,
+        "test": 1103,
+        "excluded": 41
     }
 }

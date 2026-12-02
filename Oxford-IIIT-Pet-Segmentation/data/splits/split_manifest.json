@@ -1,0 +1,19 @@
+{
+    "data_version": "v1.0",
+    "seed": 42,
+    "split_ratio": {
+        "train": 0.7,
+        "val": 0.15,
+        "test": 0.15
+    },
+    "counts": {
+        "train": 5144,
+        "val": 1102,
+        "test": 1103
+    },
+    "sha256": {
+        "train.txt": "2fd9cc10ebd9f8fe824563721d0b94e509c663fb0b641024b09f6f26a2985eb7",
+        "val.txt": "e45227d368d24cd6a0a2739d50c2a15f1527cd571cbaf3062f35432ee7d0bd1a",
+        "test.txt": "295b4b831f9ccae7d964c707f0eb0fac8b95e22fd01c4a15cfddf6ab816d5f15"
+    }
+}
