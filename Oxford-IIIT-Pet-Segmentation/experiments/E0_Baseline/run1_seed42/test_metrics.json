@@ -1,0 +1,14 @@
+{
+  "exp_name": "E0_Baseline_run1_seed42",
+  "best_epoch": 23,
+  "test_mIoU": 0.893755,
+  "test_iou_bg": 0.910656,
+  "test_iou_pet": 0.876854,
+  "test_dice_pet": 0.934387,
+  "params_million": 6.98,
+  "trainable_params_million": 6.98,
+  "model_size_mb": 26.69,
+  "inference_latency_ms": 15.41,
+  "peak_vram_mb": 1098.7,
+  "device_name": "Tesla T4"
+}

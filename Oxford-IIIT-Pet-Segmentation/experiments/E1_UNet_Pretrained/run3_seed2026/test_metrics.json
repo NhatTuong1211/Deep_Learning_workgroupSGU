@@ -1,0 +1,14 @@
+{
+  "exp_name": "E1_UNet_Pretrained_run3_seed2026",
+  "best_epoch": 25,
+  "test_mIoU": 0.929516,
+  "test_iou_bg": 0.94104,
+  "test_iou_pet": 0.917992,
+  "test_dice_pet": 0.957243,
+  "params_million": 24.425,
+  "trainable_params_million": 24.425,
+  "model_size_mb": 93.34,
+  "inference_latency_ms": 14.25,
+  "peak_vram_mb": 1735.3,
+  "device_name": "Tesla T4"
+}

@@ -1,0 +1,15 @@
+{
+  "experiment": "E0_Baseline",
+  "gpu": "Tesla T4",
+  "platform": "Kaggle",
+  "params_total": 6979714,
+  "params_trainable": 6979714,
+  "params_million": 6.98,
+  "model_size_mb": 26.69,
+  "latency_ms_mean": 15.46,
+  "latency_ms_std": 0.04358898943540682,
+  "vram_peak_mb_train": 1510.3,
+  "train_time_min_per_run_mean": 23.614444444444445,
+  "train_time_min_total_3runs": 70.84333333333333,
+  "note": "latency đo batch=1 trên GPU nêu trên; chỉ so sánh giữa các model chạy cùng loại GPU"
+}

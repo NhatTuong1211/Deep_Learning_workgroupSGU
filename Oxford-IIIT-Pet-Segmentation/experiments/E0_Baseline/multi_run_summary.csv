@@ -1,0 +1,4 @@
+exp_name,best_epoch,test_mIoU,test_iou_bg,test_iou_pet,test_dice_pet,params_million,trainable_params_million,model_size_mb,inference_latency_ms,peak_vram_mb,device_name
+E0_Baseline_run1_seed42,23,0.893755,0.910656,0.876854,0.934387,6.98,6.98,26.69,15.41,1098.7,Tesla T4
+E0_Baseline_run2_seed123,24,0.889945,0.907894,0.871996,0.931622,6.98,6.98,26.69,15.48,1098.7,Tesla T4
+E0_Baseline_run3_seed2026,22,0.89751,0.913867,0.881152,0.936822,6.98,6.98,26.69,15.49,1098.7,Tesla T4
