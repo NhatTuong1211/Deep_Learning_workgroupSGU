@@ -81,9 +81,8 @@ def _seed_worker(worker_id):
     random.seed(worker_seed)
     np.random.seed(worker_seed)
 
-
 def build_dataloaders(splits_dir="data/splits", config_path=None,
-                      batch_size=None, num_workers=None, return_meta=False):
+                      batch_size=None, num_workers=None, return_meta=False, seed=None):
     cfg = load_split_config(config_path)
     bs = batch_size if batch_size is not None else cfg.get("batch_size", 16)
     nw = num_workers if num_workers is not None else cfg.get("num_workers", 2)
@@ -94,7 +93,7 @@ def build_dataloaders(splits_dir="data/splits", config_path=None,
     test_ds = OxfordPetSegmentationDataset(os.path.join(splits_dir, "test.csv"), cfg, is_train=False, return_meta=return_meta)
 
     generator = torch.Generator()
-    generator.manual_seed(int(cfg.get("seed", 42)))
+    generator.manual_seed(int(seed if seed is not None else cfg.get("seed", 42)))
 
     train_loader = DataLoader(train_ds, batch_size=bs, shuffle=True, num_workers=nw, pin_memory=pin_mem,
                               drop_last=False, worker_init_fn=_seed_worker, generator=generator)
