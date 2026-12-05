@@ -49,7 +49,7 @@ evaluate_model(
     test_loader=test_loader,
     exp_name=f"E2_UNet_NoSkip_run{idx}_seed{seed}",
     save_dir=f"experiments/E2_UNet_NoSkip/run{idx}_seed{seed}",
-    drive_save_dir=None,
+    drive_project_dir=None,
     num_vis_samples=10
 )
 ```
