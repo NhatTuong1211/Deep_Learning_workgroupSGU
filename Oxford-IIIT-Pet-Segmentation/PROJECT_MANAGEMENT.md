@@ -33,8 +33,12 @@
 - Google Slide - Link: https://docs.google.com/presentation/d/1jEQNZ4BxNRPBXPxMhrwA4qb_7a5kkkJCGOB9iEjtkpA/edit?usp=sharing
 
 
+### 2.4. Quản lý Poster
 
-### 2.4. Quản lý kế hoạch và tài liệu
+- Canva - Link: https://canva.link/3toayq764hbm3az 
+
+
+### 2.5. Quản lý kế hoạch và tài liệu
 
 - Google Docs - Link: https://docs.google.com/document/d/1AHAnTUdTdS5TYsAcsJrI3aMG5EvVkCZPn4uPBCe19wk/edit?usp=sharing
 
