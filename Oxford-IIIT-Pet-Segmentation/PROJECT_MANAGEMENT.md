@@ -30,7 +30,7 @@
 
 ### 2.3. Quản lý hình ảnh và kết quả trực quan
 
-- Google Slide - Link: https://docs.google.com/presentation/d/1jEQNZ4BxNRPBXPxMhrwA4qb_7a5kkkJCGOB9iEjtkpA/edit?usp=sharing
+- Canva - Link: https://canva.link/3a3wrzp071ookji 
 
 
 ### 2.4. Quản lý Poster
