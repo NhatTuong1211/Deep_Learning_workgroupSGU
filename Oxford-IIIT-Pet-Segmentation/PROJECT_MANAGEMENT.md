@@ -35,7 +35,7 @@
 
 ### 2.4. Quản lý Poster
 
-- Canva - Link: https://canva.link/3toayq764hbm3az 
+- Canva - Link: https://canva.link/chdsu6l9lgrnnqz
 
 
 ### 2.5. Quản lý kế hoạch và tài liệu
