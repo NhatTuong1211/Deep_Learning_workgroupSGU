@@ -1,0 +1,15 @@
+{
+  "experiment": "E2_UNet_NoSkip",
+  "gpu": "Tesla T4",
+  "platform": "Kaggle",
+  "params_million": 23.614,
+  "params_trainable_million": 23.614,
+  "model_size_mb": 90.25,
+  "latency_ms_mean": 12.986666666666666,
+  "latency_ms_std": 0.050332229568471415,
+  "vram_eval_peak_mb": 1320.3,
+  "vram_train_peak_mb": 1357.7,
+  "train_time_min_per_run_mean": 24.17511111111111,
+  "train_time_min_total_3runs": 72.52533333333334,
+  "note": "latency batch=1; chi so sanh giua cac model cung loai GPU"
+}
