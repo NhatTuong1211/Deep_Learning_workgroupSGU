@@ -1,0 +1,4 @@
+﻿Mô hình,Số tham số (M),Dung lượng mô hình (MB),Độ trễ suy luận (ms),Peak VRAM test (MB),Peak VRAM train (MB),Thời gian huấn luyện (phút)
+E0 - Baseline CNN,6.98 ± 0.00,26.69 ± 0.00,15.46 ± 0.04,1098.70 ± 0.00,1510.20 ± 0.17,23.61 ± 0.12
+E1 - U-Net Pretrained,24.43 ± 0.00,93.34 ± 0.00,14.28 ± 0.03,1735.30 ± 0.00,1818.90 ± 0.00,22.85 ± 0.20
+E4 - DeepLabV3 Pretrained,26.01 ± 0.00,99.38 ± 0.00,11.07 ± 0.01,894.23 ± 0.58,1274.40 ± 0.00,24.26 ± 3.00

@@ -1,0 +1,4 @@
+﻿Mô hình,Epoch đạt Val mIoU 0.85,Epoch đạt Val mIoU 0.90,Best Epoch,Best Val mIoU
+E0 - Baseline CNN,9.67 ± 0.58,Không đạt,23.00 ± 1.00,0.8921 ± 0.0028
+E1 - U-Net Pretrained,1.33 ± 0.58,7.00 ± 1.00,23.67 ± 1.15,0.9264 ± 0.0008
+E4 - DeepLabV3 Pretrained,1.33 ± 0.58,7.33 ± 0.58,23.00 ± 0.00,0.9255 ± 0.0007
