@@ -1,0 +1,40 @@
+RQ1 - EXPERIMENT SUMMARY REPORT
+
+Research Question:
+Trong cùng điều kiện dữ liệu và đánh giá trên bộ dữ liệu Oxford-IIIT Pet, mô hình U-Net đầy đủ có đạt mIoU và Dice cao hơn mô hình Baseline CNN Encoder-Decoder và DeepLabV3 sử dụng bộ mã hóa được huấn luyện trước hay không?
+
+Experimental settings:
+- Test set size: 1103 images (expected)
+- Image size: (256, 256)
+- Random seeds: [42, 123, 2026]
+- Number of model runs: 9
+- Device: cuda
+- Border policy: merge_3_to_pet_1
+
+Model comparison:
+
+Baseline CNN:
+  mIoU: 0.8937 +/- 0.0038
+  Dice Pet: 0.9343 +/- 0.0026
+  IoU Background: 0.9108
+  IoU Pet: 0.8767
+
+U-Net:
+  mIoU: 0.9289 +/- 0.0014
+  Dice Pet: 0.9569 +/- 0.0009
+  IoU Background: 0.9405
+  IoU Pet: 0.9174
+
+DeepLabV3:
+  mIoU: 0.9282 +/- 0.0009
+  Dice Pet: 0.9564 +/- 0.0005
+  IoU Background: 0.9399
+  IoU Pet: 0.9165
+
+BEST PERFORMING ARCHITECTURES
+
+Best mean mIoU: U-Net (0.9289)
+Best mean Dice: U-Net (0.9569)
+
+Note: The results are computed from the aggregated pixel-level confusion matrix over the complete Test Set for each model and random seed.
+Mean and standard deviation are calculated across the three random seeds.
