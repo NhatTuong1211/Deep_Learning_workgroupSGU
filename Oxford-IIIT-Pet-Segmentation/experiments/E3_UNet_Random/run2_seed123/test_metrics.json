@@ -1,0 +1,14 @@
+{
+  "exp_name": "E3_UNet_Random_run2_seed123",
+  "best_epoch": 25,
+  "test_mIoU": 0.898657,
+  "test_iou_bg": 0.914811,
+  "test_iou_pet": 0.882503,
+  "test_dice_pet": 0.937585,
+  "params_million": 24.425,
+  "trainable_params_million": 24.425,
+  "model_size_mb": 93.34,
+  "inference_latency_ms": 14.96,
+  "peak_vram_mb": 1519.1,
+  "device_name": "Tesla T4"
+}
