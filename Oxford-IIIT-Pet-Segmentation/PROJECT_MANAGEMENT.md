@@ -30,7 +30,7 @@
 
 ### 2.3. Quản lý hình ảnh và kết quả trực quan
 
-- Canva - Link: https://canva.link/3a3wrzp071ookji 
+- Canva - Link: https://canva.link/3a3wrzp071ookji
 
 
 ### 2.4. Quản lý Poster
