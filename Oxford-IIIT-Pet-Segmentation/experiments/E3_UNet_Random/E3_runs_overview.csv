@@ -1,0 +1,4 @@
+run,seed,conv_epoch_0_85,exp_name,best_epoch,test_mIoU,test_iou_bg,test_iou_pet,test_dice_pet,params_million,trainable_params_million,model_size_mb,inference_latency_ms,peak_vram_mb,device_name
+1,42,9,E3_UNet_Random_run1_seed42,23,0.898415,0.914557,0.882272,0.937454,24.425,24.425,93.34,15.04,1519.6,Tesla T4
+2,123,8,E3_UNet_Random_run2_seed123,25,0.898657,0.914811,0.882503,0.937585,24.425,24.425,93.34,14.96,1519.1,Tesla T4
+3,2026,9,E3_UNet_Random_run3_seed2026,24,0.894015,0.910995,0.877036,0.93449,24.425,24.425,93.34,15.0,1519.1,Tesla T4
