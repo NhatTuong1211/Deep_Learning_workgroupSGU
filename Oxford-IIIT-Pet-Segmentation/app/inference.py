@@ -1,100 +1,25 @@
-import sys
-from pathlib import Path
+"""Giao diện suy luận PetSeg dùng chung mã E0–E4 với các thí nghiệm."""
 import numpy as np
 import torch
 from PIL import Image
-from torchvision import transforms
 
-# Đảm bảo import được baseline.py, unet.py và deeplabv3.py
-ROOT_DIR = Path(__file__).resolve().parents[1]
-TV2_CODE_DIR = ROOT_DIR / "members" / "TV2_HaiYen" / "code"
-TV3_CODE_DIR = ROOT_DIR / "members" / "TV3_PhuongUyen" / "code"
-for _code_dir in (TV2_CODE_DIR, TV3_CODE_DIR):
-    if str(_code_dir) not in sys.path:
-        sys.path.append(str(_code_dir))
+from shared.inference import IMG_SIZE, MEAN, STD, load_model
+from shared.inference import predict as predict_full
 
-from baseline import PlainCNNBaseline
-from unet import UNetResNet34
-from deeplabv3 import DeepLabV3
-
-# Thông số chuẩn hóa khớp với shared/preprocessing.py
-IMG_SIZE = (256, 256)
-MEAN = [0.485, 0.456, 0.406]
-STD = [0.229, 0.224, 0.225]
-
-_transform = transforms.Compose([
-    transforms.Resize(IMG_SIZE),
-    transforms.ToTensor(),
-    transforms.Normalize(mean=MEAN, std=STD),
-])
+__all__ = ["IMG_SIZE", "MEAN", "STD", "load_model", "predict"]
 
 
-def load_model(arch: str, ckpt_path: str, device: str | None = None) -> torch.nn.Module:
-    """
-    Nạp mô hình phân đoạn theo tên kiến trúc:
-    - arch: 'E0' | 'E1' | 'E2' | 'E3' | 'E4'
-    """
-    dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
-    arch = arch.upper()
+def predict(
+    model: torch.nn.Module,
+    image: Image.Image | np.ndarray,
+    device: str | torch.device | None = None,
+) -> dict | np.ndarray:
+    """Trả mask cho giao diện 3 tham số, giữ kết quả đầy đủ cho lời gọi 2 tham số."""
+    if device is None:
+        return predict_full(model, image)
 
-    if arch == "E0":
-        model = PlainCNNBaseline(in_channels=3, num_classes=2, base_channels=32)
-    elif arch == "E1":
-        model = UNetResNet34(pretrained=False, use_skip=True)
-    elif arch == "E2":
-        model = UNetResNet34(pretrained=False, use_skip=False)
-    elif arch == "E3":
-        model = UNetResNet34(pretrained=False, use_skip=True)
-    elif arch == "E4":
-        model = DeepLabV3(num_classes=2, pretrained=False)
-    else:
-        raise ValueError(f"Kiến trúc không hỗ trợ: {arch}. Chọn 'E0', 'E1', 'E2', 'E3' hoặc 'E4'.")
-
-    ckpt = torch.load(ckpt_path, map_location=dev, weights_only=False)
-    state_dict = next(
-        (ckpt[k] for k in ("model_state_dict", "model_state", "state_dict") if k in ckpt),
-        ckpt,
-    )
-    model.load_state_dict(state_dict)
-    return model.to(dev).eval()
-
-
-@torch.no_grad()
-def predict(model: torch.nn.Module, image: Image.Image | np.ndarray) -> dict:
-    """
-    Dự đoán phân đoạn cho 1 ảnh đầu vào (PIL Image hoặc mảng RGB uint8).
-    Trả về dictionary thống nhất cho giao diện Streamlit:
-      - 'mask': np.ndarray (H_orig, W_orig) uint8, giá trị {0: Background, 1: Pet}
-      - 'prob_pet': np.ndarray (H_orig, W_orig) float32, xác suất lớp Pet [0, 1]
-      - 'pet_ratio': float, tỷ lệ diện tích thú cưng trên toàn ảnh
-    """
-    if isinstance(image, np.ndarray):
-        pil_img = Image.fromarray(image).convert("RGB")
-    else:
-        pil_img = image.convert("RGB")
-
-    orig_w, orig_h = pil_img.size
-    dev = next(model.parameters()).device
-    x = _transform(pil_img).unsqueeze(0).to(dev)
-
-    logits = model(x)
-    probs = torch.softmax(logits, dim=1)[0]  # [2, 256, 256]
-
-    # Resize xác suất về lại kích thước gốc của ảnh người dùng tải lên
-    prob_pet_resized = (
-        torch.nn.functional.interpolate(
-            probs[1:2].unsqueeze(0),
-            size=(orig_h, orig_w),
-            mode="bilinear",
-            align_corners=False,
-        )[0, 0]
-        .cpu()
-        .numpy()
-    )
-    mask = (prob_pet_resized >= 0.5).astype(np.uint8)
-
-    return {
-        "mask": mask,
-        "prob_pet": prob_pet_resized.astype(np.float32),
-        "pet_ratio": float(mask.mean()),
-    }
+    target = torch.device(device)
+    actual = next(model.parameters()).device
+    if target.type != actual.type or (target.index is not None and target.index != actual.index):
+        raise ValueError(f"Mô hình đang ở {actual}, thiết bị yêu cầu là {target}.")
+    return predict_full(model, image)["mask"]
