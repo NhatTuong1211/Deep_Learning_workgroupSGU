@@ -29,7 +29,7 @@ _transform = transforms.Compose([
 def load_model(arch: str, ckpt_path: str, device: str | None = None) -> torch.nn.Module:
     """
     Nạp mô hình phân đoạn theo tên kiến trúc:
-    - arch: 'E0' | 'E1' | 'E2' | 'E3'
+    - arch: 'E0' | 'E1' | 'E2' | 'E3' | 'E4'
     """
     dev = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
     arch = arch.upper()
@@ -42,8 +42,15 @@ def load_model(arch: str, ckpt_path: str, device: str | None = None) -> torch.nn
         model = UNetResNet34(pretrained=False, use_skip=False)
     elif arch == "E3":
         model = UNetResNet34(pretrained=False, use_skip=True)
+    elif arch == "E4":
+        # Chỉ E4 cần mã TV3. Các gói huấn luyện E0–E3 có thể chỉ chứa mã TV2.
+        if str(ROOT_DIR) not in sys.path:
+            sys.path.append(str(ROOT_DIR))
+        from members.TV3_PhuongUyen.code.deeplabv3 import DeepLabV3
+
+        model = DeepLabV3(num_classes=2, pretrained=False)
     else:
-        raise ValueError(f"Kiến trúc không hỗ trợ: {arch}. Chọn 'E0', 'E1', 'E2' hoặc 'E3'.")
+        raise ValueError(f"Kiến trúc không hỗ trợ: {arch}. Chọn 'E0', 'E1', 'E2', 'E3' hoặc 'E4'.")
 
     ckpt = torch.load(ckpt_path, map_location=dev, weights_only=False)
     state_dict = next(
