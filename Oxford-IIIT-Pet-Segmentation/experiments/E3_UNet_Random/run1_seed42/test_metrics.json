@@ -1,6 +1,17 @@
 {
   "exp_name": "E3_UNet_Random_run1_seed42",
   "best_epoch": 23,
+<<<<<<< HEAD
+  "test_mIoU": 0.898651,
+  "test_iou_bg": 0.914762,
+  "test_iou_pet": 0.88254,
+  "test_dice_pet": 0.937606,
+  "params_million": 24.425,
+  "trainable_params_million": 24.425,
+  "model_size_mb": 93.34,
+  "inference_latency_ms": 13.96,
+  "peak_vram_mb": 1328.2,
+=======
   "test_mIoU": 0.898415,
   "test_iou_bg": 0.914557,
   "test_iou_pet": 0.882272,
@@ -10,5 +21,6 @@
   "model_size_mb": 93.34,
   "inference_latency_ms": 15.04,
   "peak_vram_mb": 1519.6,
+>>>>>>> 4f42b5e88a1c34cfa0c76660412dd25db125b62f
   "device_name": "Tesla T4"
 }
