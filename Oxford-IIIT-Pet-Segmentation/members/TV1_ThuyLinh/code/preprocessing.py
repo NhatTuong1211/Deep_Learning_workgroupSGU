@@ -14,8 +14,38 @@ import random
 import numpy as np
 
 # Thứ tự ưu tiên khi không truyền đường dẫn config
-DEFAULT_CONFIG_PATHS = ("shared/split_config.json", "data/splits/split_config.json")
+DEFAULT_CONFIG_PATHS = (
+    "data/splits/split_config.json",
+    "shared/split_config.json",
+)
 
+def load_split_config(config_path=None):
+    """Đọc split_config.json và kiểm tra đồng bộ nếu tồn tại ở cả hai thư mục.
+
+    - Không truyền đường dẫn: ưu tiên data/splits/split_config.json, đồng thời
+      đối chiếu với shared/split_config.json (nếu cùng tồn tại) để báo lỗi khi lệch.
+    - Có truyền đường dẫn: đọc trực tiếp tệp đó.
+    """
+    if config_path is not None:
+        if not os.path.exists(config_path):
+            raise FileNotFoundError(f"Không tìm thấy split_config.json tại: {config_path}")
+        with open(config_path, "r", encoding="utf-8") as f:
+            return json.load(f)
+
+    existing_configs = [p for p in DEFAULT_CONFIG_PATHS if os.path.exists(p)]
+    if not existing_configs:
+        raise FileNotFoundError(f"Không tìm thấy split_config.json tại: {DEFAULT_CONFIG_PATHS}")
+
+    if len(existing_configs) == 2:
+        with open(existing_configs[0], "r", encoding="utf-8") as f1, open(existing_configs[1], "r", encoding="utf-8") as f2:
+            if json.load(f1) != json.load(f2):
+                raise ValueError(
+                    "Phát hiện lệch cấu hình giữa data/splits/split_config.json và shared/split_config.json. "
+                    "Vui lòng đồng bộ từ nguồn chuẩn data/splits/split_config.json."
+                )
+
+    with open(existing_configs[0], "r", encoding="utf-8") as f:
+        return json.load(f)
 
 def _torch_modules():
     # Gọi trong __call__ chứ không lưu vào self: module không pickle được,
@@ -47,21 +77,6 @@ def find_raw_dirs(raw_dir="data/raw"):
     return images_dir, trimaps_dir
 
 
-def load_split_config(config_path=None):
-    """Đọc split_config.json.
-
-    Không truyền đường dẫn: thử lần lượt shared/split_config.json rồi
-    data/splits/split_config.json. Có truyền đường dẫn: file đó phải tồn tại.
-    """
-    if config_path is not None:
-        candidates = [config_path]
-    else:
-        candidates = list(DEFAULT_CONFIG_PATHS)
-    for path in candidates:
-        if os.path.exists(path):
-            with open(path, "r", encoding="utf-8") as f:
-                return json.load(f)
-    raise FileNotFoundError(f"Không tìm thấy split_config.json (đã thử: {candidates})")
 
 
 def decode_trimap(mask_arr, policy="merge_3_to_pet_1"):
