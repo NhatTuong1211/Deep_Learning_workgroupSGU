@@ -1,6 +1,6 @@
-# PetSeg — Ứng dụng Phân đoạn và Tách nền Ảnh Thú cưng
+# Ứng dụng Phân đoạn và Tách nền Ảnh Thú cưng
 
-Ứng dụng demo **PetSeg** xây dựng bằng **Streamlit** phục vụ trình diễn kết quả phân đoạn nhị phân (`Background` / `Pet`) và tách nền ảnh chó/mèo cho đề tài cuối kỳ môn Học sâu trên bộ dữ liệu **Oxford-IIIT Pet**.
+Ứng dụng demo xây dựng bằng **Streamlit** phục vụ trình diễn kết quả phân đoạn nhị phân (`Background` / `Pet`) và tách nền ảnh chó/mèo cho đề tài cuối kỳ môn Học sâu trên bộ dữ liệu **Oxford-IIIT Pet**.
 
 ## 1. Mô hình triển khai
 
