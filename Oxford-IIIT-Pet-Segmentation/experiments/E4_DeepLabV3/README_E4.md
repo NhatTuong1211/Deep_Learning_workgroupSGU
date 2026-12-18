@@ -85,7 +85,7 @@ Encoder feature shape: torch.Size([2, 512, 16, 16])
 Output shape: torch.Size([2, 2, 256, 256])
 ```
 
-Lưu ý: Phần kiểm thử độc lập trong deeplabv3.py sử dụng pretrained=False nhằm kiểm tra cấu trúc mô hình và quá trình Forward/Backward mà không cần tải trọng số ImageNet. Trong khi đó, thực nghiệm E4 trong 01_e4_train.ipynb sử dụng pretrained=True, khởi tạo ResNet34 bằng trọng số Pretrained trên ImageNet (IMAGENET1K_V1).
+Lưu ý: Phần kiểm thử độc lập trong deeplabv3.py sử dụng `pretrained=False` nhằm kiểm tra cấu trúc mô hình và quá trình Forward/Backward mà không cần tải trọng số ImageNet. Trong khi đó, thực nghiệm E4 trong `01_e4_train.ipynb` sử dụng `pretrained=True`, khởi tạo ResNet34 bằng trọng số Pretrained trên ImageNet (IMAGENET1K_V1).
 
 ### Bước 3. Huấn luyện mô hình E4
 
@@ -130,8 +130,6 @@ Các nội dung gồm:
 Notebook sử dụng checkpoint và dữ liệu của các mô hình được thiết lập trong quá trình phân tích.
 
 ## 6. Kết quả đầu ra
-
-Kết quả thực nghiệm E4 được tổng hợp và đối chiếu với E0 – Baseline CNN và E1 – U-Net Pretrained qua hai lần chạy. Các chỉ số được trình bày dưới dạng trung bình ± độ lệch chuẩn.
 
 ### 6.1. Kết quả đánh giá chất lượng phân đoạn
 
