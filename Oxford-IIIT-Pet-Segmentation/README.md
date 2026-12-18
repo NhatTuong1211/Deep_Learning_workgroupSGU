@@ -84,7 +84,7 @@ Oxford-IIIT-Pet-Segmentation/
 │   └── requirements.txt
 ├── data/
 │   ├── raw/                     # Dữ liệu gốc (người dùng tự chuẩn bị)
-│   ├── processed/               # Dữ liệu đã xử lý (nếu có)
+│   ├── processed/               # Dữ liệu đã xử lý 
 │   └── splits/                  # CSV/TXT và cấu hình train/val/test
 ├── docs/
 │   ├── poster/
