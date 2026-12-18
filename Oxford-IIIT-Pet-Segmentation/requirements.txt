@@ -1,0 +1,25 @@
+# Data processing
+numpy
+pandas
+Pillow
+opencv-python
+scikit-learn
+
+# Deep Learning utilities
+torchmetrics
+torchinfo
+tqdm
+
+# Visualization
+matplotlib
+seaborn
+
+# Experiment tracking
+wandb
+
+# Application
+streamlit
+
+# Jupyter environment
+ipykernel
+jupyter
